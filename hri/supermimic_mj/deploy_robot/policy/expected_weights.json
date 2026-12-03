@@ -1,0 +1,20 @@
+{
+  "student.onnx": {
+    "sha256": "d81e42baeef6d2efabd139eea95e1882a923a294db651c5085a440cb4eb74fa0",
+    "model_id": "sonic-58398",
+    "onnx_inputs": {
+      "obs": [
+        1,
+        750
+      ],
+      "goal": [
+        1,
+        560
+      ]
+    },
+    "onnx_output": [
+      1,
+      23
+    ]
+  }
+}

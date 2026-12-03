@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实时动作与剪辑</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#e5eefc;font:16px system-ui}header{position:absolute;top:0;left:0;padding:18px;z-index:1;pointer-events:none}header button,header select,header input,header label{pointer-events:auto}h1{font-size:21px;margin:0 0 8px}canvas{display:block}button,input,select{font:inherit;padding:7px 10px;background:#23334b;color:#ecf3ff;border:1px solid #52637c;border-radius:6px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0}#editor{position:absolute;bottom:0;left:0;width:100%;z-index:2;background:#142033f5;border-top:1px solid #40536b;padding:12px 18px}#timeline{flex:1;min-width:180px;accent-color:#83dcc9}#take{max-width:280px}#name{width:180px}#message{color:#8fe0ca;min-height:22px}#time{font-variant-numeric:tabular-nums}small{color:#b6c4d7}#save-source{max-width:220px}@media(max-width:750px){header{font-size:13px;padding:10px}h1{font-size:18px}#editor{padding:9px}button,input,select{font-size:14px}#name{width:130px}}
+</style>
+<header>
+<h1>人体 · HoloRetarget · 位置 IK · Sonic/MuJoCo</h1>
+<div id="status">等待手机画面</div>
+<div id="sim-status"></div><div class="row"><label><input id="fixed-anchor" type="checkbox" checked>固定高度（XY 始终固定）</label></div><div class="row"><label for="smoothing">实时抖动过滤</label><input id="smoothing" type="range" min="0" max="100" step="1" value="0"><span id="smoothing-value">关闭</span></div>
+<div class="row"><button id="reset">重新居中</button><select id="sim-source"><option value="robot">Sonic 跟踪 Holo</option><option value="position_robot">Sonic 跟踪位置 IK</option></select><button id="sim-reset">重置仿真</button></div>
+</header>
+<div id="editor">
+<div class="row"><button id="live">实时画面</button><select id="take" aria-label="录制素材"><option value="">选择录制动作</option></select><select id="library" aria-label="动作库"><option value="">动作库</option></select><span id="record-status"></span></div>
+<div class="row"><button id="play" disabled>播放</button><input id="timeline" type="range" min="0" max="0" step="1" value="0" disabled aria-label="动作帧时间轴"><span id="time">0.00 s</span><button id="previous" disabled>上一帧</button><button id="next" disabled>下一帧</button></div>
+<div class="row"><button id="mark-start" disabled>当前帧设为起点</button><span id="range">未选择片段</span><button id="mark-end" disabled>当前帧设为终点</button><button id="preview" disabled>预览片段</button><input id="name" placeholder="动作名称" maxlength="100" aria-label="动作名称"><select id="save-source"><option value="holo">保存 Holo 动作</option><option value="position_ik">保存位置 IK 动作</option><option value="sonic">保存 Sonic 实际追踪</option></select><button id="save" disabled>存入动作库</button></div>
+<div id="message" role="status"></div>
+</div>
+<script type="importmap">{"imports":{"three":"/three.module.js"}}</script>
+<script type="module" src="/realtime_viewer.js"></script>
+</html>

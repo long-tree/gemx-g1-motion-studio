@@ -1,0 +1,23 @@
+diff --git a/gem/common/detectors/yolox.py b/gem/common/detectors/yolox.py
+index 868948f..29a4eea 100644
+--- a/gem/common/detectors/yolox.py
++++ b/gem/common/detectors/yolox.py
+@@ -25,7 +25,7 @@ class YOLOXONNX:
+         "cuda:N", "cuda" or "cpu".
+     """
+ 
+-    def __init__(self, onnx_path, input_size=(640, 640), score_thr=0.5, nms_thr=0.45, device="cpu"):
++    def __init__(self, onnx_path, input_size=(640, 640), score_thr=0.5, nms_thr=0.45, device="cpu", num_threads=None):
+         import onnxruntime as ort
+ 
+         if device == "cpu":
+@@ -41,6 +41,9 @@ class YOLOXONNX:
+         else:
+             raise ValueError("YOLOX device must be cpu, cuda, or cuda:N")
+         options = ort.SessionOptions()
++        if num_threads is not None:
++            options.intra_op_num_threads = num_threads
++            options.inter_op_num_threads = 1
+         options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+         self.sess = ort.InferenceSession(str(onnx_path), sess_options=options, providers=providers)
+         self.execution_providers = self.sess.get_providers()

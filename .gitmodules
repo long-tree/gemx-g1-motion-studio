@@ -1,0 +1,6 @@
+[submodule "dependencies/GEM-X"]
+	path = dependencies/GEM-X
+	url = https://github.com/NVlabs/GEM-X.git
+[submodule "dependencies/HoloMotion"]
+	path = dependencies/HoloMotion
+	url = https://github.com/HorizonRobotics/HoloMotion.git

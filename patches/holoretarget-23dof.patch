@@ -1,0 +1,46 @@
+diff --git a/holoretarget/_engine_impl.py b/holoretarget/_engine_impl.py
+index b8b4e79..51e4852 100644
+--- a/holoretarget/_engine_impl.py
++++ b/holoretarget/_engine_impl.py
+@@ -399,6 +399,9 @@ class HoloNewtonG1Retargeter:
+         ground_target_scope: str = "feet",
+         root_seed_mode: str = "off",
+         profile_timing: bool = False,
++        robot_xml: str | os.PathLike[str] | None = None,
++        target_config: str | os.PathLike[str] | None = None,
++        expected_dof: int = DOF_POS_DIM,
+     ) -> None:
+         if src_human not in {"xrobot", "smplx"} or robot != "unitree_g1":
+             raise ValueError("Newton backend currently supports only xrobot/smplx -> unitree_g1")
+@@ -443,7 +446,7 @@ class HoloNewtonG1Retargeter:
+             XROBOT_BODY_NAMES if src_human == "xrobot" else SMPLX_BODY_NAMES
+         )
+ 
+-        config_path = self.asset_root / "target_configs" / f"{src_human}_to_g1.json"
++        config_path = Path(target_config) if target_config is not None else self.asset_root / "target_configs" / f"{src_human}_to_g1.json"
+         if robot != "unitree_g1" or not config_path.exists():
+             raise FileNotFoundError(
+                 f"Newton config not found for {src_human}->{robot}: {config_path}"
+@@ -650,7 +653,9 @@ class HoloNewtonG1Retargeter:
+         self.wp = wp
+ 
+         builder = newton.ModelBuilder()
+-        if self.robot_asset == "holoretarget_mjcf":
++        if robot_xml is not None:
++            builder.add_mjcf(str(robot_xml))
++        elif self.robot_asset == "holoretarget_mjcf":
+             builder.add_mjcf(self.asset_root / "unitree_g1" / "g1_mocap_29dof.xml")
+         else:
+             builder.add_mjcf(newton.utils.download_asset("unitree_g1") / "mjcf/g1_29dof_rev_1_0.xml")
+@@ -667,9 +672,9 @@ class HoloNewtonG1Retargeter:
+         self.model = self._build_model(self.num_envs)
+         self.state = self.model.state()
+         self.num_dof = int(self.model.joint_coord_count - 7)
+-        if self.num_dof != DOF_POS_DIM:
++        if self.num_dof != expected_dof:
+             raise ValueError(
+-                f"Newton G1 model must expose {DOF_POS_DIM} qpos DoF after root, "
++                f"Newton G1 model must expose {expected_dof} qpos DoF after root, "
+                 f"got {self.num_dof}"
+             )
+         limit_lower = np.asarray(self.model.joint_limit_lower.numpy(), dtype=np.float64)
